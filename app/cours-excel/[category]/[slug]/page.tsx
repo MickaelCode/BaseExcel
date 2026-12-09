@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import LessonView from "@/components/course/LessonView";
+import JsonLd from "@/components/seo/JsonLd";
+import { siteConfig } from "@/config/site";
 import {
   allLessons,
   getAdjacentLessons,
   getCategoryBySlug,
   getLesson,
 } from "@/lib/curriculum";
+import {
+  buildAlternates,
+  buildLessonJsonLd,
+  buildLessonKeywords,
+} from "@/lib/seo";
 
 interface LessonPageProps {
   params: Promise<{ category: string; slug: string }>;
@@ -26,22 +33,37 @@ export async function generateMetadata({
 }: LessonPageProps): Promise<Metadata> {
   const { category: categorySlug, slug } = await params;
   const lesson = getLesson(categorySlug, slug);
+  const category = getCategoryBySlug(categorySlug);
 
-  if (!lesson || lesson.category === "vba") {
+  if (!lesson || !category || lesson.category === "vba") {
     return {};
   }
+
+  const path = `/cours-excel/${lesson.category}/${lesson.slug}`;
+  const keywords = buildLessonKeywords(lesson, category);
 
   return {
     title: lesson.title,
     description: lesson.description,
-    alternates: {
-      canonical: `/cours-excel/${lesson.category}/${lesson.slug}`,
-    },
+    keywords,
+    alternates: buildAlternates(path),
     openGraph: {
       title: lesson.title,
       description: lesson.description,
       type: "article",
-      url: `/cours-excel/${lesson.category}/${lesson.slug}`,
+      url: path,
+      siteName: siteConfig.name,
+      locale: siteConfig.locale,
+      section: category.title,
+      tags: keywords,
+      publishedTime: siteConfig.lastUpdated,
+      modifiedTime: siteConfig.lastUpdated,
+      authors: [siteConfig.author],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: lesson.title,
+      description: lesson.description,
     },
   };
 }
@@ -58,11 +80,14 @@ export default async function ExcelLessonPage({ params }: LessonPageProps) {
   const { previous, next } = getAdjacentLessons(lesson);
 
   return (
-    <LessonView
-      lesson={lesson}
-      category={category}
-      previous={previous}
-      next={next}
-    />
+    <>
+      <JsonLd data={buildLessonJsonLd(lesson, category)} />
+      <LessonView
+        lesson={lesson}
+        category={category}
+        previous={previous}
+        next={next}
+      />
+    </>
   );
 }

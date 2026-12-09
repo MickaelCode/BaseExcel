@@ -1,5 +1,7 @@
 import { Fragment } from "react";
+import Image from "next/image";
 import type { ContentBlock, SheetCellStyle } from "@/data/types";
+import { getIllustrationSrc, illustrationMetadata } from "@/lib/illustrations";
 import RichText from "./RichText";
 import { cn } from "@/lib/utils";
 
@@ -234,34 +236,21 @@ export default function LessonBlocks({ blocks }: { blocks: ContentBlock[] }) {
             );
 
           case "illustration": {
-            const naturalWidths: Record<string, number> = {
-              "excel-interface": 740,
-              "ribbon-borders": 580,
-              "ribbon-number-format": 580,
-              "fill-handle": 632,
-              "formula-bar-calc": 520,
-              "auto-sum": 540,
-              "fonction-si-example": 520,
-              "recherchev-example": 640,
-              "data-validation-dialog": 600,
-              "conditional-formatting-rule": 620,
-              "chart-quarterly": 620,
-              "pivot-table-fields": 694,
-              "vba-editor": 650,
-              "vba-msgbox": 332,
-            };
-            const widthPx = naturalWidths[block.id] ?? 640;
+            const meta = illustrationMetadata[block.id];
+            const widthPx = meta?.displayWidth ?? 640;
 
             return (
               <figure key={index} className="my-6">
                 <div className="overflow-x-auto">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={`/images/illustrations/${block.id}.png`}
+                  <Image
+                    src={getIllustrationSrc(block.id)}
                     alt={block.alt}
-                    loading="lazy"
+                    width={meta.width}
+                    height={meta.height}
+                    sizes={`(max-width: 780px) 100vw, ${widthPx}px`}
+                    quality={90}
                     style={{ maxWidth: `min(100%, ${widthPx}px)` }}
-                    className="block h-auto border border-[#D4DAD5] rounded-sm bg-white"
+                    className="block w-full h-auto border border-[#D4DAD5] rounded-sm bg-white"
                   />
                 </div>
                 <figcaption className="mt-2 text-[13.5px] text-excel-text-secondary">

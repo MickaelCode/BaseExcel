@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumb from "@/components/course/Breadcrumb";
 import CourseSidebar from "@/components/course/CourseSidebar";
+import JsonLd from "@/components/seo/JsonLd";
+import { siteConfig } from "@/config/site";
 import {
   excelCategories,
   getCategoryHref,
@@ -9,19 +11,36 @@ import {
   getLessonsByCategory,
   vbaCategory,
 } from "@/lib/curriculum";
+import { buildAlternates, buildCatalogJsonLd } from "@/lib/seo";
+
+const catalogTitle = "Cours Excel gratuit — Catalogue complet";
+const catalogDescription =
+  "Programme complet des cours Excel gratuits et illustrés : bases, bordures, formats, recopie incrémentée, formules, fonctions, tableaux, graphiques, TCD et VBA.";
 
 export const metadata: Metadata = {
-  title: "Cours Excel gratuit — Catalogue complet",
-  description:
-    "Programme complet des cours Excel gratuits et illustrés : bases, bordures, formats, recopie incrémentée, formules, fonctions, tableaux, graphiques, TCD et VBA.",
-  alternates: {
-    canonical: "/cours-excel",
-  },
+  title: catalogTitle,
+  description: catalogDescription,
+  keywords: [
+    "catalogue cours Excel",
+    "formation Excel complète gratuite",
+    "programme Excel débutant à avancé",
+    "fonctions Excel",
+    "tableau croisé dynamique",
+    "cours VBA",
+  ],
+  alternates: buildAlternates("/cours-excel"),
   openGraph: {
-    title: "Cours Excel gratuit — Catalogue complet",
-    description:
-      "Programme complet des cours Excel gratuits et illustrés : du niveau débutant jusqu'aux tableaux croisés dynamiques et au VBA.",
+    title: catalogTitle,
+    description: catalogDescription,
     url: "/cours-excel",
+    siteName: siteConfig.name,
+    locale: siteConfig.locale,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: catalogTitle,
+    description: catalogDescription,
   },
 };
 
@@ -30,6 +49,7 @@ export default function AllCoursesPage() {
 
   return (
     <div className="max-w-[1120px] mx-auto px-4 sm:px-6 py-8 sm:py-10">
+      <JsonLd data={buildCatalogJsonLd()} />
       <div className="flex flex-col lg:flex-row lg:items-start gap-8 lg:gap-10">
         <div className="min-w-0 flex-1 max-w-[780px]">
           <Breadcrumb

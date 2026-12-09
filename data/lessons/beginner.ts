@@ -211,7 +211,7 @@ export const beginnerLessons: Lesson[] = [
           {
             type: "illustration",
             id: "ribbon-borders",
-            alt: "Menu déroulant Bordures dans l'onglet Accueil groupe Police avec les options Toutes les bordures, Bordures extérieures et Aucune bordure",
+            alt: "Menu déroulant Bordures dans l'onglet Accueil (groupe Police) d'Excel avec les options Toutes les bordures, Bordures extérieures et Aucune bordure",
             caption:
               "Accès au menu Bordures depuis l'onglet Accueil (groupe Police) : choisissez le tracé adapté à votre sélection.",
           },
@@ -337,7 +337,7 @@ export const beginnerLessons: Lesson[] = [
           {
             type: "illustration",
             id: "ribbon-number-format",
-            alt: "Groupe Nombre de l'onglet Accueil montrant la liste déroulante Monétaire et les boutons euro, pourcentage, séparateur de milliers et décimales",
+            alt: "Groupe Nombre de l'onglet Accueil dans Excel montrant la liste déroulante Monétaire et les boutons euro, pourcentage, séparateur de milliers et décimales",
             caption:
               "Le groupe Nombre (onglet Accueil) permet de choisir le format d'affichage en un clic.",
           },
@@ -408,7 +408,7 @@ export const beginnerLessons: Lesson[] = [
           {
             type: "illustration",
             id: "fill-handle",
-            alt: "Démonstration de la poignée de recopie incrémentée tirée depuis Janvier en A2 jusqu'à Mai en A6",
+            alt: "Démonstration dans Excel de la poignée de recopie incrémentée tirée depuis Janvier en A2 jusqu'à Mai en A6",
             caption:
               "En tirant le petit carré vert vers le bas, Excel complète automatiquement Février, Mars, Avril et Mai.",
           },
@@ -675,7 +675,7 @@ export const beginnerLessons: Lesson[] = [
           {
             type: "illustration",
             id: "auto-sum",
-            alt: "Bouton Somme automatique dans l'onglet Accueil sélectionnant automatiquement la plage B2:B4 en pointillés pour écrire =SOMME(B2:B4)",
+            alt: "Bouton Somme automatique dans l'onglet Accueil d'Excel sélectionnant automatiquement la plage B2:B4 en pointillés pour écrire =SOMME(B2:B4)",
             caption:
               "Le bouton Σ (Somme automatique) ou le raccourci Alt + = insère automatiquement la fonction SOMME sur la colonne au-dessus.",
           },

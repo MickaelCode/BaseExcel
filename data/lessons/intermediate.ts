@@ -802,7 +802,7 @@ export const intermediateLessons: Lesson[] = [
           {
             type: "illustration",
             id: "data-validation-dialog",
-            alt: "Fenêtre Validation des données configurée sur Autoriser Liste avec la source =Paramètres!$A$2:$A$5 et aperçu de la liste déroulante dans la cellule B2",
+            alt: "Fenêtre Validation des données d'Excel configurée sur Autoriser Liste avec la source =Paramètres!$A$2:$A$5 et aperçu de la liste déroulante dans la cellule B2",
             caption:
               "Configuration de la boîte Validation des données et menu déroulant obtenu dans la cellule.",
           },
@@ -856,7 +856,7 @@ export const intermediateLessons: Lesson[] = [
           {
             type: "illustration",
             id: "conditional-formatting-rule",
-            alt: "Règle de mise en forme conditionnelle par formule =$D2=\"En retard\" colorant toute la ligne 3 en rouge pâle",
+            alt: "Règle de mise en forme conditionnelle Excel par formule =$D2=\"En retard\" colorant toute la ligne 3 en rouge pâle",
             caption:
               "Le signe $ bloque la colonne D afin que toutes les colonnes de la ligne 3 vérifient le statut en D3.",
           },

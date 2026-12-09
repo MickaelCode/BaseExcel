@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import JsonLd from "@/components/seo/JsonLd";
+import { siteConfig } from "@/config/site";
 import {
   excelCategories,
   excelFunctionShortcuts,
@@ -6,6 +9,28 @@ import {
   getLessonHref,
   getLessonsByCategory,
 } from "@/lib/curriculum";
+import { buildAlternates, buildHomeJsonLd } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: `${siteConfig.name} — Cours Excel et VBA gratuits et illustrés`,
+  },
+  description: siteConfig.description,
+  alternates: buildAlternates("/"),
+  openGraph: {
+    title: `${siteConfig.name} — Cours Excel et VBA gratuits et illustrés`,
+    description: siteConfig.description,
+    url: "/",
+    siteName: siteConfig.name,
+    locale: siteConfig.locale,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.name} — Cours Excel et VBA gratuits et illustrés`,
+    description: siteConfig.description,
+  },
+};
 
 export default function HomePage() {
   const beginnerBases = getLessonsByCategory("bases");
@@ -14,6 +39,7 @@ export default function HomePage() {
 
   return (
     <div className="max-w-[1120px] mx-auto px-4 sm:px-6 py-8 sm:py-10">
+      <JsonLd data={buildHomeJsonLd()} />
       {/* En-tête pédagogique sobre et direct */}
       <header className="pb-6 border-b border-excel-border max-w-[780px]">
         <h1 className="text-[28px] sm:text-[36px] font-bold tracking-tight text-excel-text leading-[1.2]">

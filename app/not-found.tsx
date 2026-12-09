@@ -1,5 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Page introuvable (404)",
+  description:
+    "Le cours Excel ou la rubrique demandée est introuvable. Parcourez le catalogue complet des cours gratuits sur ExcelBase.",
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
 
 export default function NotFound() {
   return (

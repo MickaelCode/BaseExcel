@@ -150,7 +150,7 @@ export const advancedLessons: Lesson[] = [
           {
             type: "illustration",
             id: "pivot-table-fields",
-            alt: "Volet Champs de tableau croisé dynamique montrant Région en Lignes, Catégorie en Colonnes et Somme de Montant HT en Valeurs",
+            alt: "Volet Champs de tableau croisé dynamique dans Excel montrant Région en Lignes, Catégorie en Colonnes et Somme de Montant HT en Valeurs",
             caption:
               "Disposition des champs dans le volet latéral d'un Tableau Croisé Dynamique.",
           },
@@ -285,7 +285,7 @@ export const advancedLessons: Lesson[] = [
           {
             type: "illustration",
             id: "vba-editor",
-            alt: "Fenêtre de l'éditeur VBA montrant l'Explorateur de projets à gauche avec Module1 sélectionné et la zone de code Sub PreparerEnTete() à droite",
+            alt: "Fenêtre de l'éditeur VBA Excel montrant l'Explorateur de projets à gauche avec Module1 sélectionné et la zone de code Sub PreparerEnTete() à droite",
             caption:
               "L'éditeur VBA : l'Explorateur de projets à gauche liste les feuilles et les modules ; le code s'écrit dans la fenêtre principale à droite.",
           },
@@ -331,7 +331,7 @@ End Sub`,
           {
             type: "illustration",
             id: "vba-msgbox",
-            alt: "Aperçu de la boîte de dialogue MsgBox affichée par Excel avec le texte En-têtes préparés avec succès et le bouton OK",
+            alt: "Aperçu de la boîte de dialogue VBA MsgBox affichée par Excel avec le texte En-têtes préparés avec succès et le bouton OK",
             caption: "Boîte de message affichée par l'instruction MsgBox en fin de procédure.",
           },
         ],

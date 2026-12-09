@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CategoryView from "@/components/course/CategoryView";
+import JsonLd from "@/components/seo/JsonLd";
+import { siteConfig } from "@/config/site";
 import {
   excelCategories,
   getCategoryBySlug,
   getLessonsByCategory,
 } from "@/lib/curriculum";
+import { buildAlternates, buildCategoryJsonLd } from "@/lib/seo";
 
 interface CategoryPageProps {
   params: Promise<{ category: string }>;
@@ -27,16 +30,32 @@ export async function generateMetadata({
     return {};
   }
 
+  const title = `${category.title} — Cours Excel`;
+  const path = `/cours-excel/${category.slug}`;
+
   return {
-    title: `${category.title} — Cours Excel`,
+    title,
     description: category.description,
-    alternates: {
-      canonical: `/cours-excel/${category.slug}`,
-    },
+    keywords: [
+      category.title,
+      `${category.shortTitle} Excel`,
+      `cours Excel ${category.level.toLowerCase()}`,
+      "cours Excel gratuit",
+      siteConfig.name,
+    ],
+    alternates: buildAlternates(path),
     openGraph: {
-      title: `${category.title} — Cours Excel`,
+      title,
       description: category.description,
-      url: `/cours-excel/${category.slug}`,
+      url: path,
+      siteName: siteConfig.name,
+      locale: siteConfig.locale,
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: category.description,
     },
   };
 }
@@ -55,5 +74,10 @@ export default async function ExcelCategoryPage({ params }: CategoryPageProps) {
     notFound();
   }
 
-  return <CategoryView category={category} lessons={lessons} />;
+  return (
+    <>
+      <JsonLd data={buildCategoryJsonLd(category, lessons)} />
+      <CategoryView category={category} lessons={lessons} />
+    </>
+  );
 }
