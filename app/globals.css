@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  --excel-green: #217346;
+  --excel-green-dark: #164E35;
+  --excel-green-soft: #EBF4EE;
+  --excel-bg: #FFFFFF;
+  --excel-bg-secondary: #F6F8F6;
+  --excel-text: #242824;
+  --excel-text-secondary: #626B63;
+  --excel-border: #E1E6E1;
+  --excel-code-bg: #F2F5F2;
+
+  --font-sans-stack: "Segoe UI", Roboto, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono-stack: Consolas, ui-monospace, SFMono-Regular, Menlo, Monaco, "Liberation Mono", "Courier New", monospace;
+}
+
+@theme inline {
+  --color-excel-green: var(--excel-green);
+  --color-excel-green-dark: var(--excel-green-dark);
+  --color-excel-green-soft: var(--excel-green-soft);
+  --color-excel-bg: var(--excel-bg);
+  --color-excel-bg-secondary: var(--excel-bg-secondary);
+  --color-excel-text: var(--excel-text);
+  --color-excel-text-secondary: var(--excel-text-secondary);
+  --color-excel-border: var(--excel-border);
+  --color-excel-code-bg: var(--excel-code-bg);
+
+  --font-sans: var(--font-sans-stack);
+  --font-mono: var(--font-mono-stack);
+}
+
+html,
+body {
+  background-color: var(--excel-bg);
+  color: var(--excel-text);
+  font-family: var(--font-sans-stack);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #d8eadf;
+  color: #164E35;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--excel-green);
+  outline-offset: 2px;
+}
