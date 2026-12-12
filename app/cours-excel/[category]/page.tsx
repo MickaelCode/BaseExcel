@@ -8,7 +8,7 @@ import {
   getCategoryBySlug,
   getLessonsByCategory,
 } from "@/lib/curriculum";
-import { buildAlternates, buildCategoryJsonLd } from "@/lib/seo";
+import { buildCategoryJsonLd, buildPageMetadata } from "@/lib/seo";
 
 interface CategoryPageProps {
   params: Promise<{ category: string }>;
@@ -30,34 +30,12 @@ export async function generateMetadata({
     return {};
   }
 
-  const title = `${category.title} — Cours Excel`;
-  const path = `/cours-excel/${category.slug}`;
-
-  return {
-    title,
+  return buildPageMetadata({
+    title: `${category.title} — Cours Excel`,
     description: category.description,
-    keywords: [
-      category.title,
-      `${category.shortTitle} Excel`,
-      `cours Excel ${category.level.toLowerCase()}`,
-      "cours Excel gratuit",
-      siteConfig.name,
-    ],
-    alternates: buildAlternates(path),
-    openGraph: {
-      title,
-      description: category.description,
-      url: path,
-      siteName: siteConfig.name,
-      locale: siteConfig.locale,
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description: category.description,
-    },
-  };
+    path: `/cours-excel/${category.slug}`,
+    ogImageAlt: `${category.title} — Cours Excel gratuit sur ${siteConfig.name}`,
+  });
 }
 
 export default async function ExcelCategoryPage({ params }: CategoryPageProps) {

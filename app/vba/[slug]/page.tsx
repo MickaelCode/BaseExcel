@@ -9,11 +9,7 @@ import {
   getLessonsByCategory,
   vbaCategory,
 } from "@/lib/curriculum";
-import {
-  buildAlternates,
-  buildLessonJsonLd,
-  buildLessonKeywords,
-} from "@/lib/seo";
+import { buildLessonJsonLd, buildPageMetadata } from "@/lib/seo";
 
 interface VbaLessonPageProps {
   params: Promise<{ slug: string }>;
@@ -35,34 +31,14 @@ export async function generateMetadata({
     return {};
   }
 
-  const title = `${lesson.title} — VBA`;
-  const path = `/vba/${lesson.slug}`;
-  const keywords = buildLessonKeywords(lesson, vbaCategory);
-
-  return {
-    title,
+  return buildPageMetadata({
+    title: `${lesson.title} — VBA`,
     description: lesson.description,
-    keywords,
-    alternates: buildAlternates(path),
-    openGraph: {
-      title,
-      description: lesson.description,
-      type: "article",
-      url: path,
-      siteName: siteConfig.name,
-      locale: siteConfig.locale,
-      section: vbaCategory.title,
-      tags: keywords,
-      publishedTime: siteConfig.lastUpdated,
-      modifiedTime: siteConfig.lastUpdated,
-      authors: [siteConfig.author],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description: lesson.description,
-    },
-  };
+    path: `/vba/${lesson.slug}`,
+    type: "article",
+    section: vbaCategory.title,
+    ogImageAlt: `${lesson.title} — Cours VBA Excel sur ${siteConfig.name}`,
+  });
 }
 
 export default async function VbaLessonPage({ params }: VbaLessonPageProps) {

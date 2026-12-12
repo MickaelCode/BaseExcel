@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Category, Lesson, LessonLink } from "@/data/types";
-import { getCategoryHref } from "@/lib/curriculum";
+import { getCategoryHref, getRelatedLessons } from "@/lib/curriculum";
 import Breadcrumb, { type BreadcrumbItem } from "./Breadcrumb";
 import LessonBlocks from "./LessonBlocks";
 import CourseSidebar from "./CourseSidebar";
@@ -37,6 +37,7 @@ export default function LessonView({
       ];
 
   const showToc = lesson.sections.length >= 4;
+  const relatedLessons = getRelatedLessons(lesson);
 
   return (
     <div className="max-w-[1120px] mx-auto px-4 sm:px-6 py-8 sm:py-10">
@@ -102,7 +103,39 @@ export default function LessonView({
             ))}
           </div>
 
-          <footer className="mt-12 pt-7 border-t border-excel-border space-y-5">
+          <footer className="mt-12 pt-7 border-t border-excel-border space-y-6">
+            {relatedLessons.length > 0 && (
+              <section
+                aria-labelledby="lecons-complementaires"
+                className="p-4 rounded-sm bg-excel-bg-secondary border border-excel-border"
+              >
+                <h2
+                  id="lecons-complementaires"
+                  className="text-[13.5px] font-bold uppercase tracking-wide text-excel-green-dark mb-2.5"
+                >
+                  Tutoriels complémentaires
+                </h2>
+                <ul className="space-y-1.5 text-[14.5px] list-disc pl-5 text-excel-green">
+                  {relatedLessons.map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        className="text-excel-text hover:text-excel-green hover:underline"
+                      >
+                        {item.title}
+                      </Link>
+                      {item.categoryTitle && (
+                        <span className="text-[13px] text-excel-text-secondary">
+                          {" "}
+                          ({item.categoryTitle})
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
             <nav
               aria-label="Navigation entre les leçons"
               className="grid grid-cols-1 sm:grid-cols-2 gap-4"

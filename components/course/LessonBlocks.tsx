@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import Image from "next/image";
 import type { ContentBlock, SheetCellStyle } from "@/data/types";
 import { getIllustrationSrc, illustrationMetadata } from "@/lib/illustrations";
+import ExcelDemoRenderer from "@/components/excel/ExcelDemoRenderer";
 import RichText from "./RichText";
 import { cn } from "@/lib/utils";
 
@@ -234,6 +235,9 @@ export default function LessonBlocks({ blocks }: { blocks: ContentBlock[] }) {
                 </ol>
               </div>
             );
+
+          case "demo":
+            return <ExcelDemoRenderer key={index} id={block.id} />;
 
           case "illustration": {
             const meta = illustrationMetadata[block.id];

@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import { getExcelDemo } from "@/data/excel-demos";
 import type { ContentBlock } from "@/data/types";
 import {
   allCategories,
@@ -38,6 +39,39 @@ function renderBlockMarkdown(block: ContentBlock): string {
     }
     case "illustration":
       return `![${block.alt}](${getAbsoluteUrl(`/images/illustrations/${block.id}.png`)})\n*${block.caption}*`;
+    case "demo": {
+      const demo = getExcelDemo(block.id);
+      if (demo.kind === "sheet") {
+        const headerRow = `| ${demo.sheet.headers.join(" | ")} |`;
+        const sepRow = `| ${demo.sheet.headers.map(() => "---").join(" | ")} |`;
+        const bodyRows = demo.sheet.rows
+          .map((row) => `| ${row.join(" | ")} |`)
+          .join("\n");
+        const formulaLine = demo.sheet.formulaBar
+          ? `Formule (${demo.sheet.formulaBar.cell}) : \`${demo.sheet.formulaBar.content}\`\n\n`
+          : "";
+        return `*${demo.caption}*\n\n${formulaLine}${headerRow}\n${sepRow}\n${bodyRows}`;
+      }
+      if (demo.kind === "compare") {
+        const fmt = (label: string, headers: string[], rows: string[][]) =>
+          `**${label}**\n| ${headers.join(" | ")} |\n| ${headers
+            .map(() => "---")
+            .join(" | ")} |\n${rows.map((r) => `| ${r.join(" | ")} |`).join("\n")}`;
+        return `*${demo.caption}*\n\n${fmt(
+          demo.leftLabel,
+          demo.leftSheet.headers,
+          demo.leftSheet.rows
+        )}\n\n${fmt(
+          demo.rightLabel,
+          demo.rightSheet.headers,
+          demo.rightSheet.rows
+        )}`;
+      }
+      const chartRows = demo.points
+        .map((p) => `- ${p.label} : ${p.displayValue}`)
+        .join("\n");
+      return `**${demo.title}**\n*${demo.caption}*\n\n${chartRows}`;
+    }
     case "formula": {
       const parts = [
         block.label ? `**${block.label}**` : null,
@@ -68,7 +102,6 @@ export function GET(): Response {
     "",
     `- Source canonique : ${siteConfig.url}`,
     `- Index court : ${getAbsoluteUrl("/llms.txt")}`,
-    `- Dernière mise à jour : ${siteConfig.lastUpdated}`,
     "",
   ];
 

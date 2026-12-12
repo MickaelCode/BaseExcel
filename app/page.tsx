@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/seo/JsonLd";
+import { ExcelSheetBoard } from "@/components/excel/ExcelSheetDemo";
 import { siteConfig } from "@/config/site";
 import {
   excelCategories,
@@ -9,33 +10,43 @@ import {
   getLessonHref,
   getLessonsByCategory,
 } from "@/lib/curriculum";
-import { buildAlternates, buildHomeJsonLd } from "@/lib/seo";
+import { getCompactSheetForDemo } from "@/lib/category-previews";
+import { buildHomeJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: `${siteConfig.name} — Cours Excel et VBA gratuits et illustrés`,
-  },
-  description: siteConfig.description,
-  alternates: buildAlternates("/"),
-  openGraph: {
-    title: `${siteConfig.name} — Cours Excel et VBA gratuits et illustrés`,
-    description: siteConfig.description,
-    url: "/",
-    siteName: siteConfig.name,
-    locale: siteConfig.locale,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${siteConfig.name} — Cours Excel et VBA gratuits et illustrés`,
-    description: siteConfig.description,
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Excel : cours, formules et tutoriels pratiques",
+  absoluteTitle: `Excel : cours, formules et tutoriels pratiques | ${siteConfig.name}`,
+  description:
+    "Apprenez Excel avec des cours pratiques, des formules expliquées, des exemples de feuilles de calcul, des graphiques, des TCD et des tutoriels VBA progressifs.",
+  path: "/",
+  ogImageAlt: `${siteConfig.name} — Cours Excel gratuits, formules expliquées et tutoriels VBA`,
+});
 
 export default function HomePage() {
   const beginnerBases = getLessonsByCategory("bases");
   const beginnerFormulas = getLessonsByCategory("formules");
   const vbaLessons = getLessonsByCategory("vba");
+
+  const homePreviews = [
+    {
+      label: "Formules · Débutant",
+      title: "Bon de commande dynamique (=B2*C2)",
+      href: "/cours-excel/formules/premieres-formules",
+      preview: getCompactSheetForDemo("formules-bon-commande-panier"),
+    },
+    {
+      label: "Recherche · Moderne",
+      title: "Retrouver un prix avec RECHERCHEX",
+      href: "/cours-excel/fonctions-recherche/recherchex",
+      preview: getCompactSheetForDemo("recherche-recherchex-complet"),
+    },
+    {
+      label: "Analyse · Avancé",
+      title: "Synthèse par Tableau Croisé Dynamique",
+      href: "/cours-excel/analyse-de-donnees/tableaux-croises-dynamiques",
+      preview: getCompactSheetForDemo("tcd-source-vers-synthese"),
+    },
+  ];
 
   return (
     <div className="max-w-[1120px] mx-auto px-4 sm:px-6 py-8 sm:py-10">
@@ -170,6 +181,56 @@ export default function HomePage() {
               </li>
             </ul>
           </div>
+        </div>
+      </section>
+
+      {/* Aperçus pédagogiques représentatifs issus des cours */}
+      <section
+        aria-labelledby="apercus-excel-heading"
+        className="mt-10 pt-8 border-t border-excel-border"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-4">
+          <h2
+            id="apercus-excel-heading"
+            className="text-[17px] sm:text-[18px] font-bold uppercase tracking-wide text-excel-green"
+          >
+            Aperçus concrets issus des leçons
+          </h2>
+          <Link
+            href="/cours-excel"
+            className="text-[14px] text-excel-green hover:underline"
+          >
+            Explorer les 25 leçons illustrées →
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          {homePreviews.map((item) => (
+            <div
+              key={item.href}
+              className="flex flex-col justify-between bg-excel-bg-secondary border border-excel-border rounded-sm p-4"
+            >
+              <div>
+                <p className="text-[12px] font-semibold uppercase tracking-wide text-excel-green">
+                  {item.label}
+                </p>
+                <h3 className="mt-1 mb-3 text-[15.5px] font-semibold text-excel-text leading-snug">
+                  <Link href={item.href} className="hover:text-excel-green hover:underline">
+                    {item.title}
+                  </Link>
+                </h3>
+                <ExcelSheetBoard sheet={item.preview.sheet} compact />
+              </div>
+              <div className="mt-3 pt-2.5 border-t border-excel-border">
+                <Link
+                  href={item.href}
+                  className="text-[13.5px] font-semibold text-excel-green hover:text-excel-green-dark hover:underline"
+                >
+                  Ouvrir cette leçon →
+                </Link>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 

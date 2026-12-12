@@ -4,10 +4,24 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import JsonLd from "@/components/seo/JsonLd";
 import { siteConfig } from "@/config/site";
-import { buildAlternates, buildGlobalJsonLd } from "@/lib/seo";
+import { buildGlobalJsonLd, getAbsoluteUrl } from "@/lib/seo";
 import "./globals.css";
 
-const defaultTitle = `${siteConfig.name} — Cours Excel et VBA gratuits et illustrés`;
+const defaultTitle = `Excel : cours, formules et tutoriels pratiques | ${siteConfig.name}`;
+const isPreview = process.env.VERCEL_ENV === "preview";
+
+const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+const bingVerification = process.env.BING_SITE_VERIFICATION?.trim();
+
+const verification: Metadata["verification"] =
+  googleVerification || bingVerification
+    ? {
+        ...(googleVerification ? { google: googleVerification } : {}),
+        ...(bingVerification
+          ? { other: { "msvalidate.01": bingVerification } }
+          : {}),
+      }
+    : undefined;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -17,7 +31,6 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
-  keywords: [...siteConfig.keywords],
   authors: [{ name: siteConfig.author, url: siteConfig.url }],
   creator: siteConfig.author,
   publisher: siteConfig.author,
@@ -28,41 +41,53 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
+  ...(verification ? { verification } : {}),
   alternates: {
-    ...buildAlternates("/"),
-    types: {
-      "text/plain": [
-        {
-          url: "/llms.txt",
-          title: `${siteConfig.name} — Guide structuré pour moteurs IA (llms.txt)`,
-        },
-      ],
-    },
+    canonical: siteConfig.url,
   },
   openGraph: {
     title: defaultTitle,
     description: siteConfig.description,
-    url: "/",
+    url: siteConfig.url,
     siteName: siteConfig.name,
     locale: siteConfig.locale,
     type: "website",
+    images: [
+      {
+        url: getAbsoluteUrl("/opengraph-image"),
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.name} — Cours gratuits et illustrés sur Microsoft Excel et VBA`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: defaultTitle,
     description: siteConfig.description,
+    images: [
+      {
+        url: getAbsoluteUrl("/opengraph-image"),
+        alt: `${siteConfig.name} — Cours gratuits et illustrés sur Microsoft Excel et VBA`,
+      },
+    ],
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  robots: isPreview
+    ? {
+        index: false,
+        follow: false,
+      }
+    : {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-video-preview": -1,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+        },
+      },
 };
 
 export const viewport: Viewport = {

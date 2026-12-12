@@ -1,3 +1,5 @@
+import type { ExcelDemoId } from "./demo-types";
+
 export type Level = "Débutant" | "Intermédiaire" | "Avancé";
 
 export type CategorySlug =
@@ -95,6 +97,10 @@ export type ContentBlock =
       id: IllustrationId;
       alt: string;
       caption: string;
+    }
+  | {
+      type: "demo";
+      id: ExcelDemoId;
     }
   | {
       type: "formula";

@@ -9,11 +9,7 @@ import {
   getCategoryBySlug,
   getLesson,
 } from "@/lib/curriculum";
-import {
-  buildAlternates,
-  buildLessonJsonLd,
-  buildLessonKeywords,
-} from "@/lib/seo";
+import { buildLessonJsonLd, buildPageMetadata } from "@/lib/seo";
 
 interface LessonPageProps {
   params: Promise<{ category: string; slug: string }>;
@@ -39,33 +35,14 @@ export async function generateMetadata({
     return {};
   }
 
-  const path = `/cours-excel/${lesson.category}/${lesson.slug}`;
-  const keywords = buildLessonKeywords(lesson, category);
-
-  return {
+  return buildPageMetadata({
     title: lesson.title,
     description: lesson.description,
-    keywords,
-    alternates: buildAlternates(path),
-    openGraph: {
-      title: lesson.title,
-      description: lesson.description,
-      type: "article",
-      url: path,
-      siteName: siteConfig.name,
-      locale: siteConfig.locale,
-      section: category.title,
-      tags: keywords,
-      publishedTime: siteConfig.lastUpdated,
-      modifiedTime: siteConfig.lastUpdated,
-      authors: [siteConfig.author],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: lesson.title,
-      description: lesson.description,
-    },
-  };
+    path: `/cours-excel/${lesson.category}/${lesson.slug}`,
+    type: "article",
+    section: category.title,
+    ogImageAlt: `${lesson.title} (${category.title}) — ${siteConfig.name}`,
+  });
 }
 
 export default async function ExcelLessonPage({ params }: LessonPageProps) {

@@ -1,7 +1,11 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Category, Lesson } from "@/data/types";
 import { getLessonHref } from "@/lib/curriculum";
+import { getLessonIllustrations } from "@/lib/illustrations";
+import { categoryPreviewDemoMap } from "@/lib/category-previews";
+import ExcelDemoRenderer from "@/components/excel/ExcelDemoRenderer";
 import Breadcrumb, { type BreadcrumbItem } from "./Breadcrumb";
 import CourseSidebar from "./CourseSidebar";
 
@@ -42,6 +46,16 @@ export default function CategoryView({ category, lessons }: CategoryViewProps) {
             </p>
           </header>
 
+          <section
+            aria-label={`Aperçu concret : ${category.title}`}
+            className="mt-6"
+          >
+            <ExcelDemoRenderer
+              id={categoryPreviewDemoMap[category.slug]}
+              compact
+            />
+          </section>
+
           <section aria-labelledby="liste-des-cours" className="mt-6">
             <h2
               id="liste-des-cours"
@@ -51,47 +65,69 @@ export default function CategoryView({ category, lessons }: CategoryViewProps) {
             </h2>
 
             <ol className="divide-y divide-excel-border border-t border-b border-excel-border">
-              {lessons.map((lesson, index) => (
-                <li key={lesson.slug} className="py-5">
-                  <div className="flex items-start gap-3.5">
-                    <span
-                      aria-hidden="true"
-                      className="text-[14px] font-mono font-bold text-excel-green pt-0.5 w-6 shrink-0"
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                        <h3 className="text-[18px] sm:text-[19px] font-semibold text-excel-text leading-snug">
-                          <Link
-                            href={getLessonHref(lesson)}
-                            className="hover:text-excel-green hover:underline"
-                          >
-                            {lesson.title}
-                          </Link>
-                        </h3>
-                        {lesson.level !== category.level && (
-                          <span className="text-[13px] text-excel-text-secondary">
-                            ({lesson.level})
-                          </span>
-                        )}
+              {lessons.map((lesson, index) => {
+                const thumb = getLessonIllustrations(lesson)[0];
+                return (
+                  <li key={lesson.slug} className="py-5">
+                    <div className="flex flex-col sm:flex-row sm:items-start gap-4">
+                      <div className="flex items-start gap-3.5 flex-1 min-w-0">
+                        <span
+                          aria-hidden="true"
+                          className="text-[14px] font-mono font-bold text-excel-green pt-0.5 w-6 shrink-0"
+                        >
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                            <h3 className="text-[18px] sm:text-[19px] font-semibold text-excel-text leading-snug">
+                              <Link
+                                href={getLessonHref(lesson)}
+                                className="hover:text-excel-green hover:underline"
+                              >
+                                {lesson.title}
+                              </Link>
+                            </h3>
+                            {lesson.level !== category.level && (
+                              <span className="text-[13px] text-excel-text-secondary">
+                                ({lesson.level})
+                              </span>
+                            )}
+                          </div>
+                          <p className="mt-1 text-[15px] text-excel-text-secondary leading-relaxed">
+                            {lesson.description}
+                          </p>
+                          <div className="mt-2.5">
+                            <Link
+                              href={getLessonHref(lesson)}
+                              className="inline-flex items-center gap-1 text-[14px] font-medium text-excel-green hover:text-excel-green-dark hover:underline"
+                            >
+                              Ouvrir la leçon
+                              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                            </Link>
+                          </div>
+                        </div>
                       </div>
-                      <p className="mt-1 text-[15px] text-excel-text-secondary leading-relaxed">
-                        {lesson.description}
-                      </p>
-                      <div className="mt-2.5">
+
+                      {thumb && (
                         <Link
                           href={getLessonHref(lesson)}
-                          className="inline-flex items-center gap-1 text-[14px] font-medium text-excel-green hover:text-excel-green-dark hover:underline"
+                          className="block sm:w-[190px] shrink-0 rounded-sm border border-[#D4DAD5] bg-white overflow-hidden hover:border-excel-green transition-colors"
+                          aria-label={`Aperçu illustré : ${lesson.title}`}
                         >
-                          Ouvrir la leçon
-                          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                          <Image
+                            src={thumb.src}
+                            alt={thumb.alt}
+                            width={thumb.width}
+                            height={thumb.height}
+                            sizes="(max-width: 640px) 100vw, 190px"
+                            className="block w-full h-auto"
+                          />
                         </Link>
-                      </div>
+                      )}
                     </div>
-                  </div>
-                </li>
-              ))}
+                  </li>
+                );
+              })}
             </ol>
           </section>
 

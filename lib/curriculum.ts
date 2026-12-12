@@ -130,3 +130,149 @@ export function getAdjacentLessons(lesson: Lesson): {
 export function getCategoriesByLevel(level: Level): Category[] {
   return allCategories.filter((category) => category.level === level);
 }
+
+const complementaryLessonSlugs: Partial<Record<string, string[]>> = {
+  "decouvrir-excel": [
+    "cellules-lignes-colonnes",
+    "saisie-mise-en-forme",
+    "premieres-formules",
+  ],
+  "cellules-lignes-colonnes": [
+    "bordures-et-mise-en-forme",
+    "creer-un-tableau",
+    "recopie-incrementee",
+  ],
+  "bordures-et-mise-en-forme": [
+    "saisie-mise-en-forme",
+    "creer-un-tableau",
+    "mise-en-forme-conditionnelle",
+  ],
+  "saisie-mise-en-forme": [
+    "dates-et-heures",
+    "premieres-formules",
+    "bordures-et-mise-en-forme",
+  ],
+  "recopie-incrementee": [
+    "premieres-formules",
+    "references-de-cellules",
+    "fonctions-courantes",
+  ],
+  "premieres-formules": [
+    "references-de-cellules",
+    "fonctions-courantes",
+    "gerer-erreurs-sierreur",
+  ],
+  "references-de-cellules": [
+    "premieres-formules",
+    "recherchev",
+    "mise-en-forme-conditionnelle",
+  ],
+  "fonctions-courantes": [
+    "somme-si-nb-si",
+    "creer-un-tableau",
+    "choisir-et-creer-graphique",
+  ],
+  "fonction-si": [
+    "somme-si-nb-si",
+    "gerer-erreurs-sierreur",
+    "mise-en-forme-conditionnelle",
+  ],
+  "somme-si-nb-si": [
+    "fonction-si",
+    "tableaux-croises-dynamiques",
+    "tableaux-dynamiques-filtre-unique",
+  ],
+  "gerer-erreurs-sierreur": [
+    "recherchev",
+    "recherchex",
+    "fonction-si",
+  ],
+  recherchev: [
+    "index-equiv",
+    "recherchex",
+    "gerer-erreurs-sierreur",
+  ],
+  "index-equiv": [
+    "recherchev",
+    "recherchex",
+    "references-de-cellules",
+  ],
+  recherchex: [
+    "index-equiv",
+    "recherchev",
+    "tableaux-dynamiques-filtre-unique",
+  ],
+  "fonctions-texte": [
+    "dates-et-heures",
+    "tri-filtres-validation",
+    "boucles-et-procedures",
+  ],
+  "dates-et-heures": [
+    "saisie-mise-en-forme",
+    "fonctions-texte",
+    "tableaux-croises-dynamiques",
+  ],
+  "creer-un-tableau": [
+    "tri-filtres-validation",
+    "mise-en-forme-conditionnelle",
+    "tableaux-croises-dynamiques",
+  ],
+  "tri-filtres-validation": [
+    "creer-un-tableau",
+    "tableaux-dynamiques-filtre-unique",
+    "mise-en-forme-conditionnelle",
+  ],
+  "mise-en-forme-conditionnelle": [
+    "references-de-cellules",
+    "fonction-si",
+    "creer-un-tableau",
+  ],
+  "choisir-et-creer-graphique": [
+    "tableaux-croises-dynamiques",
+    "fonctions-courantes",
+    "creer-un-tableau",
+  ],
+  "tableaux-croises-dynamiques": [
+    "creer-un-tableau",
+    "somme-si-nb-si",
+    "tableaux-dynamiques-filtre-unique",
+  ],
+  "tableaux-dynamiques-filtre-unique": [
+    "recherchex",
+    "tableaux-croises-dynamiques",
+    "tri-filtres-validation",
+  ],
+  "decouvrir-vba": [
+    "variables-et-conditions",
+    "boucles-et-procedures",
+    "creer-un-tableau",
+  ],
+  "variables-et-conditions": [
+    "decouvrir-vba",
+    "boucles-et-procedures",
+    "fonction-si",
+  ],
+  "boucles-et-procedures": [
+    "variables-et-conditions",
+    "decouvrir-vba",
+    "fonctions-texte",
+  ],
+};
+
+export function getRelatedLessons(lesson: Lesson): LessonLink[] {
+  const targetSlugs = complementaryLessonSlugs[lesson.slug] ?? [];
+  const related: LessonLink[] = [];
+
+  for (const slug of targetSlugs) {
+    const found = allLessons.find((item) => item.slug === slug);
+    if (found && found.slug !== lesson.slug) {
+      related.push({
+        title: found.title,
+        href: getLessonHref(found),
+        categoryTitle: getCategoryBySlug(found.category)?.shortTitle ?? "",
+      });
+    }
+  }
+
+  return related;
+}

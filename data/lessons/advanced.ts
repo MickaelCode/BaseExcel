@@ -52,6 +52,22 @@ export const advancedLessons: Lesson[] = [
             ],
             alignments: ["left", "left", "left"],
           },
+          {
+            type: "subheading",
+            text: "Trois exemples concrets fondés sur des données réelles",
+          },
+          {
+            type: "demo",
+            id: "graphiques-histogramme-magasins",
+          },
+          {
+            type: "demo",
+            id: "graphiques-courbe-evolution",
+          },
+          {
+            type: "demo",
+            id: "graphiques-barres-classement",
+          },
         ],
       },
       {
@@ -86,7 +102,7 @@ export const advancedLessons: Lesson[] = [
           {
             type: "illustration",
             id: "chart-quarterly",
-            alt: "Graphique combiné Excel montrant le chiffre d'affaires trimestriel en barres vertes et la courbe d'objectif en noir avec axe vertical démarrant à 0 euro",
+            alt: "Graphique combiné Excel montrant le chiffre d'affaires trimestriel en barres vertes et la courbe d'objectif en bleu marine avec axe vertical démarrant à 0 euro",
             caption:
               "Résultat obtenu après nettoyage : titre explicite, axe vertical à zéro, quadrillage léger et contraste clair entre les deux séries.",
           },
@@ -155,16 +171,8 @@ export const advancedLessons: Lesson[] = [
               "Disposition des champs dans le volet latéral d'un Tableau Croisé Dynamique.",
           },
           {
-            type: "table",
-            caption: "Tableau de synthèse généré automatiquement par Excel à partir des 5 lignes sources.",
-            borderPreset: "table-clean",
-            headers: ["Région", "Informatique", "Mobilier", "Total général"],
-            rows: [
-              ["Nord", "640 €", "1 300 €", "1 940 €"],
-              ["Sud", "1 200 €", "920 €", "2 120 €"],
-              ["Total général", "1 840 €", "2 220 €", "4 060 €"],
-            ],
-            alignments: ["left", "right", "right", "right"],
+            type: "demo",
+            id: "tcd-source-vers-synthese",
           },
         ],
       },
@@ -229,6 +237,10 @@ export const advancedLessons: Lesson[] = [
             explanation:
               "`UNIQUE` élimine les doublons et `TRIER` classe la liste par ordre croissant.",
           },
+          {
+            type: "demo",
+            id: "dynamique-unique-trier-spill",
+          },
         ],
       },
       {
@@ -241,6 +253,10 @@ export const advancedLessons: Lesson[] = [
             formula: '=FILTRE(A2:D50; B2:B50="Nord"; "Aucune commande")',
             syntax: "=FILTRE(tableau; inclure; [si_vide])",
             result: "Toutes les lignes où la colonne B vaut Nord (colonnes A à D)",
+          },
+          {
+            type: "demo",
+            id: "dynamique-filtre-spill",
           },
           {
             type: "formula",
@@ -327,6 +343,10 @@ Sub PreparerEnTete()
 End Sub`,
             result:
               "A1, B1 et C1 reçoivent les trois titres en gras sur fond vert pâle, puis Excel affiche la boîte de dialogue de confirmation ci-dessous.",
+          },
+          {
+            type: "demo",
+            id: "vba-resultat-preparer-entete",
           },
           {
             type: "illustration",
@@ -429,6 +449,10 @@ End Sub`,
             result:
               "Si B2 vaut 1 250, C2 reçoit « Prioritaire ». Entre 300 et 999,99, C2 reçoit « Standard ». Sous 300, C2 reçoit « Petite commande ».",
           },
+          {
+            type: "demo",
+            id: "vba-resultat-qualifier-commande",
+          },
         ],
       },
       {
@@ -507,6 +531,10 @@ End Sub`,
             result:
               "Chaque ligne de 2 jusqu'à la dernière ligne non vide de la colonne B reçoit en colonne C le montant remisé de 10 % dès 500 €, ou le montant initial sinon.",
           },
+          {
+            type: "demo",
+            id: "vba-boucle-remise-avant-apres",
+          },
         ],
       },
       {
@@ -559,6 +587,10 @@ End Function`,
             label: "Appel direct dans une cellule Excel",
             formula: "=PrixTTC(B2; 0,055)",
             result: "105,50 € si B2 contient 100 €",
+          },
+          {
+            type: "demo",
+            id: "vba-fonction-prixttc",
           },
         ],
       },

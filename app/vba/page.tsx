@@ -3,37 +3,14 @@ import CategoryView from "@/components/course/CategoryView";
 import JsonLd from "@/components/seo/JsonLd";
 import { siteConfig } from "@/config/site";
 import { getLessonsByCategory, vbaCategory } from "@/lib/curriculum";
-import { buildAlternates, buildCategoryJsonLd } from "@/lib/seo";
+import { buildCategoryJsonLd, buildPageMetadata } from "@/lib/seo";
 
-const vbaTitle = "Cours VBA Excel et Macros";
-
-export const metadata: Metadata = {
-  title: vbaTitle,
+export const metadata: Metadata = buildPageMetadata({
+  title: "Cours VBA Excel et Macros",
   description: vbaCategory.description,
-  keywords: [
-    "cours VBA Excel",
-    "apprendre VBA",
-    "macros Excel",
-    "éditeur VBA Alt F11",
-    "boucles VBA",
-    "fonctions personnalisées VBA",
-    siteConfig.name,
-  ],
-  alternates: buildAlternates("/vba"),
-  openGraph: {
-    title: vbaTitle,
-    description: vbaCategory.description,
-    url: "/vba",
-    siteName: siteConfig.name,
-    locale: siteConfig.locale,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: vbaTitle,
-    description: vbaCategory.description,
-  },
-};
+  path: "/vba",
+  ogImageAlt: `Cours VBA Excel et Macros gratuits — ${siteConfig.name}`,
+});
 
 export default function VbaCategoryPage() {
   const lessons = getLessonsByCategory("vba");

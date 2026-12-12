@@ -113,6 +113,10 @@ export const beginnerLessons: Lesson[] = [
         title: "Sélectionner efficacement des cellules",
         blocks: [
           {
+            type: "demo",
+            id: "bases-plage-a1-c5",
+          },
+          {
             type: "table",
             caption:
               "Exemple de sélection de la plage B2:B4 (en vert pâle) afin d'appliquer un format ou un calcul sur les quantités.",
@@ -266,19 +270,8 @@ export const beginnerLessons: Lesson[] = [
             text: "Un tableau professionnel combine des bordures fines avec un fond très léger sur les en-têtes et un trait net au-dessus de la ligne de total :",
           },
           {
-            type: "table",
-            caption:
-              "Présentation soignée : en-têtes en gras sur fond vert pâle, montants alignés à droite et ligne Total bien séparée.",
-            showGridHeaders: true,
-            borderPreset: "table-clean",
-            headers: ["Article", "Quantité", "Prix unitaire", "Montant"],
-            rows: [
-              ["Clavier", "2", "35,00 €", "70,00 €"],
-              ["Souris", "3", "20,00 €", "60,00 €"],
-              ["Écran", "1", "180,00 €", "180,00 €"],
-              ["Total HT", "6", "", "310,00 €"],
-            ],
-            alignments: ["left", "right", "right", "right"],
+            type: "demo",
+            id: "bases-avant-apres-format",
           },
           {
             type: "list",
@@ -352,6 +345,10 @@ export const beginnerLessons: Lesson[] = [
               ["12500", "Nombre avec séparateur de milliers", "12 500"],
             ],
             alignments: ["right", "left", "right"],
+          },
+          {
+            type: "demo",
+            id: "bases-valeur-vs-affichage",
           },
           {
             type: "paragraph",
@@ -439,6 +436,10 @@ export const beginnerLessons: Lesson[] = [
             alignments: ["left", "left", "left"],
           },
           {
+            type: "demo",
+            id: "formules-recopie-ventes",
+          },
+          {
             type: "callout",
             variant: "tip",
             title: "Double-clic rapide sur la poignée de recopie",
@@ -517,27 +518,12 @@ export const beginnerLessons: Lesson[] = [
             ],
           },
           {
-            type: "table",
-            caption: "Vue des formules recopiées (colonne D) et des résultats affichés dans Excel (colonne E pour comparaison).",
-            showGridHeaders: true,
-            formulaBar: { cell: "D2", content: "=B2*C2" },
-            activeCell: "D2",
-            headers: ["Produit", "Quantité", "Prix unitaire", "Formule saisie", "Résultat affiché"],
-            rows: [
-              ["Clavier", "2", "35 €", "=B2*C2", "70 €"],
-              ["Souris", "3", "20 €", "=B3*C3", "60 €"],
-              ["Écran", "1", "180 €", "=B4*C4", "180 €"],
-            ],
-            alignments: ["left", "right", "right", "left", "right"],
-            highlights: [
-              { cell: "E2", tone: "result" },
-              { cell: "E3", tone: "result" },
-              { cell: "E4", tone: "result" },
-            ],
+            type: "demo",
+            id: "formules-bon-commande-panier",
           },
           {
             type: "paragraph",
-            text: "Si vous remplacez la quantité `2` en `B2` par `4`, la cellule `D2` se recalcule instantanément et affiche `140 €`, sans toucher à la formule.",
+            text: "Si vous remplacez la quantité `3` en `B2` par `5`, la cellule `D2` se recalcule instantanément et passe de `75 €` à `125 €`, sans toucher à la formule.",
           },
         ],
       },
@@ -603,6 +589,10 @@ export const beginnerLessons: Lesson[] = [
               "Le premier `$` fige la colonne `E`, le second `$` fige la ligne `1`. En descendant, `B2` devient `B3` puis `B4`, mais `$E$1` reste bloqué sur la TVA.",
             commonMistake:
               "Si vous écrivez `=B2*(1+E1)` sans dollars, la ligne suivante devient `=B3*(1+E2)`. Comme `E2` est vide, la TVA n'est plus appliquée.",
+          },
+          {
+            type: "demo",
+            id: "formules-references-tva-compare",
           },
           {
             type: "callout",
@@ -686,24 +676,8 @@ export const beginnerLessons: Lesson[] = [
         title: "Application sur un relevé de ventes mensuelles",
         blocks: [
           {
-            type: "table",
-            caption: "Chiffre d'affaires mensuel sur le premier semestre (plage B2:B7).",
-            showGridHeaders: true,
-            formulaBar: { cell: "B8", content: "=SOMME(B2:B7)" },
-            activeCell: "B8",
-            selectedRange: "B2:B7",
-            headers: ["Mois", "Chiffre d'affaires"],
-            rows: [
-              ["Janvier", "4 200 €"],
-              ["Février", "3 800 €"],
-              ["Mars", "5 100 €"],
-              ["Avril", "4 600 €"],
-              ["Mai", "5 500 €"],
-              ["Juin", "4 800 €"],
-              ["Total semestre", "28 000 €"],
-            ],
-            alignments: ["left", "right"],
-            highlights: [{ cell: "A8", bold: true }],
+            type: "demo",
+            id: "formules-synthese-5-fonctions",
           },
           {
             type: "table",

@@ -11,38 +11,15 @@ import {
   getLessonsByCategory,
   vbaCategory,
 } from "@/lib/curriculum";
-import { buildAlternates, buildCatalogJsonLd } from "@/lib/seo";
+import { buildCatalogJsonLd, buildPageMetadata } from "@/lib/seo";
 
-const catalogTitle = "Cours Excel gratuit — Catalogue complet";
-const catalogDescription =
-  "Programme complet des cours Excel gratuits et illustrés : bases, bordures, formats, recopie incrémentée, formules, fonctions, tableaux, graphiques, TCD et VBA.";
-
-export const metadata: Metadata = {
-  title: catalogTitle,
-  description: catalogDescription,
-  keywords: [
-    "catalogue cours Excel",
-    "formation Excel complète gratuite",
-    "programme Excel débutant à avancé",
-    "fonctions Excel",
-    "tableau croisé dynamique",
-    "cours VBA",
-  ],
-  alternates: buildAlternates("/cours-excel"),
-  openGraph: {
-    title: catalogTitle,
-    description: catalogDescription,
-    url: "/cours-excel",
-    siteName: siteConfig.name,
-    locale: siteConfig.locale,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: catalogTitle,
-    description: catalogDescription,
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Cours Excel gratuit — Programme complet",
+  description:
+    "Programme complet des cours Excel gratuits et illustrés : bases, bordures, formats, recopie incrémentée, formules, fonctions, tableaux, graphiques, TCD et VBA.",
+  path: "/cours-excel",
+  ogImageAlt: `Catalogue complet des cours Excel gratuits — ${siteConfig.name}`,
+});
 
 export default function AllCoursesPage() {
   const vbaLessons = getLessonsByCategory("vba");

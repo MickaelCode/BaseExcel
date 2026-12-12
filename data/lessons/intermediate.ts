@@ -96,6 +96,10 @@ export const intermediateLessons: Lesson[] = [
             formula: '=SI(ET(B2>=100; C2="France"); 0; 9,9)',
             result: "0 € si les deux conditions sont réunies, sinon 9,90 €",
           },
+          {
+            type: "demo",
+            id: "logique-si-et-ou",
+          },
         ],
       },
       {
@@ -118,6 +122,10 @@ export const intermediateLessons: Lesson[] = [
             formula: '=SI.CONDITIONS(B2>=16; "Très bien"; B2>=10; "Satisfaisant"; VRAI; "Insuffisant")',
             explanation:
               "Excel teste chaque paire condition/résultat dans l'ordre. Le dernier test `VRAI` sert de cas par défaut.",
+          },
+          {
+            type: "demo",
+            id: "logique-si-conditions",
           },
         ],
       },
@@ -208,6 +216,10 @@ export const intermediateLessons: Lesson[] = [
             formula: '=NB.SI.ENS(B2:B6; "Nord"; C2:C6; "Payée")',
             result: "2",
           },
+          {
+            type: "demo",
+            id: "logique-somme-si-nb-si",
+          },
         ],
       },
     ],
@@ -283,6 +295,10 @@ export const intermediateLessons: Lesson[] = [
             result: "Le quotient `C2/B2`, ou `0` si B2 vaut 0 ou est vide",
             commonMistake:
               "N'ajoutez `SIERREUR` qu'une fois votre formule validée : sinon elle masque aussi une faute de frappe `#NOM?`.",
+          },
+          {
+            type: "demo",
+            id: "logique-sierreur-avant-apres",
           },
         ],
       },
@@ -379,6 +395,10 @@ export const intermediateLessons: Lesson[] = [
             ],
           },
           {
+            type: "demo",
+            id: "recherche-recherchev-manquant",
+          },
+          {
             type: "paragraph",
             text: "Pour éviter ces limites, utilisez le duo `INDEX` + `EQUIV` ou la fonction moderne `RECHERCHEX` présentés dans les deux leçons suivantes.",
           },
@@ -460,15 +480,19 @@ export const intermediateLessons: Lesson[] = [
             formula: '=INDEX($A$2:$A$5; EQUIV("Support écran"; $B$2:$B$5; 0))',
             result: "REF-30",
           },
+          {
+            type: "demo",
+            id: "recherche-index-equiv-gauche",
+          },
         ],
       },
     ],
   },
   {
     slug: "recherchex",
-    title: "Utiliser RECHERCHEX sur Excel moderne",
+    title: "RECHERCHEX sur Excel : syntaxe et exemples pratiques",
     description:
-      "Découvrir la fonction RECHERCHEX : syntaxe directe, correspondance exacte par défaut et gestion native des valeurs introuvables.",
+      "Apprenez à utiliser RECHERCHEX dans Excel avec des formules expliquées, des tableaux d'exemple, la correspondance exacte par défaut et la gestion des valeurs introuvables.",
     category: "fonctions-recherche",
     level: "Avancé",
     order: 14,
@@ -487,6 +511,10 @@ export const intermediateLessons: Lesson[] = [
             result: '45 € si E2 = "REF-30", sinon "Référence inconnue"',
             explanation:
               "Plus besoin de préciser `FAUX` (la correspondance exacte est activée par défaut) ni d'envelopper la formule dans `SIERREUR`.",
+          },
+          {
+            type: "demo",
+            id: "recherche-recherchex-complet",
           },
           {
             type: "callout",
@@ -573,6 +601,10 @@ export const intermediateLessons: Lesson[] = [
               "Le symbole `&` colle les morceaux de texte bout à bout ; `\" \"` insère un espace entre le prénom et le nom.",
           },
           {
+            type: "demo",
+            id: "texte-nettoyage-avant-apres",
+          },
+          {
             type: "paragraph",
             text: "Pour joindre toute une liste en ignorant les cellules vides (Excel 2019 / 365), utilisez `=JOINDRE.TEXTE(\", \"; VRAI; A2:A5)`.",
           },
@@ -582,6 +614,10 @@ export const intermediateLessons: Lesson[] = [
         id: "extraire-caracteres",
         title: "Extraire un segment avec GAUCHE, STXT et DROITE",
         blocks: [
+          {
+            type: "demo",
+            id: "texte-gauche-stxt-droite",
+          },
           {
             type: "table",
             caption: "Découpage du code FR-2026-048 situé en cellule C2.",
@@ -683,6 +719,10 @@ export const intermediateLessons: Lesson[] = [
             formula: "[h]:mm",
             result: "37:30 (au lieu de 13:30)",
           },
+          {
+            type: "demo",
+            id: "dates-calculs-et-heures",
+          },
         ],
       },
     ],
@@ -731,6 +771,10 @@ export const intermediateLessons: Lesson[] = [
               "**Plages dynamiques :** les formules externes (`=SOMME(TabVentes[Total HT])`), graphiques et TCD intègrent automatiquement les nouvelles lignes.",
               "**Ligne des totaux intégrée :** cochez **Ligne des totaux** dans l'onglet *Création de tableau* pour obtenir une somme qui respecte automatiquement les filtres.",
             ],
+          },
+          {
+            type: "demo",
+            id: "tableaux-structure-tabventes",
           },
           {
             type: "formula",
@@ -784,6 +828,10 @@ export const intermediateLessons: Lesson[] = [
             explanation:
               "Le code `9` demande une somme des seules cellules affichées (contrairement à `=SOMME(D2:D100)` qui continue d'inclure les lignes masquées par le filtre).",
           },
+          {
+            type: "demo",
+            id: "tableaux-tri-filtre-soustotal",
+          },
         ],
       },
       {
@@ -836,6 +884,10 @@ export const intermediateLessons: Lesson[] = [
               "**Barres de données :** afficher une jauge proportionnelle dans chaque cellule numérique.",
               "**Nuances de couleurs :** visualiser en un clin d'œil les valeurs hautes et basses d'un tableau.",
             ],
+          },
+          {
+            type: "demo",
+            id: "tableaux-mfc-regles-visuelles",
           },
         ],
       },
